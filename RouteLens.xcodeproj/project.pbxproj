@@ -1,0 +1,647 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		060F3C5446B5D0CCE38EB2FE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EA324DD565ECCA4C722741D7 /* Assets.xcassets */; };
+		066C0B889F807B85FE693AEC /* InspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67CD1588EF69FAE5D5170FB /* InspectorView.swift */; };
+		0C58C92282B5F36C3E9B6F23 /* Cadence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DBC82035540762CD1394FCB /* Cadence.swift */; };
+		12241A6A1CA88DEA30010F52 /* DataTableCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED2F648DAEA0A230A8731A8 /* DataTableCoordinatorTests.swift */; };
+		14337175E4DA18B7CE47B38D /* LensTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F63E14DB0FDEB46A09EE7F8 /* LensTableView.swift */; };
+		17714A04DD75188344C36E7E /* RouteLensApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52B59FD1408B574A4AB29EC /* RouteLensApp.swift */; };
+		1C89D5D46C0D77329E43B27B /* DataTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = A66BAA808FBD2075E3516A23 /* DataTable.swift */; };
+		1F0A1DD81D8042F6752A871F /* SocketInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80EAE843D65E8613DB5A32FB /* SocketInspector.swift */; };
+		237289FD7713E03747E362B0 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8503E569FD2DDEF9E5008DB9 /* AppModelTests.swift */; };
+		2B311FB72521A201A64E2772 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B74918C911408647AF5F256A /* ContentView.swift */; };
+		2BA8D78A3985177D0151A645 /* RouteInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC19C1F579D2491A1D19BAD0 /* RouteInspector.swift */; };
+		2C210A75F1DBEFBC50D8CF77 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0C0E18939F2507831523E2 /* RootView.swift */; };
+		2C730309C0B035A9780B914F /* LensRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1802F29B3884D4A986D06653 /* LensRowView.swift */; };
+		439714B4D337F0B346BC6FCD /* RouteFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDFDC6C7578496467D4E1947 /* RouteFixtures.swift */; };
+		6F21AD9C5585A7AEE048831D /* NeighborInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5242E2F2952D746D9FD031A /* NeighborInspector.swift */; };
+		752DCFEE2BF4DD0C45A58D5F /* InterfaceInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FF0C4E6CE7C081FFE96B4DD /* InterfaceInspector.swift */; };
+		7765F4520AAAD4F74ECFB85A /* LensCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BE8B6E7EAB903DBFFF9E622 /* LensCellView.swift */; };
+		77B230383133F3E917BEFBE7 /* SurfaceTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82510D06D6C0534049E32EA7 /* SurfaceTableView.swift */; };
+		8317D495B255512C0F210163 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29F67C581DE534FB10D85656 /* AppModel.swift */; };
+		8CD7C06AE0DB61BA237BF562 /* RouteLensPresentation in Frameworks */ = {isa = PBXBuildFile; productRef = BBE47B1D171D2464D866F852 /* RouteLensPresentation */; };
+		96966579E3DE71CCCF719D7B /* TableSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E300A49CBE2492CED137162 /* TableSupport.swift */; };
+		97C1D163D4232CAC5561D866 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69569166C574224BBFC0A6A8 /* MenuBarController.swift */; };
+		9BD11232956D1EA4E0B51F23 /* MenuBarStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCD72C3A4F981FE710C7FE43 /* MenuBarStatusView.swift */; };
+		9E92D74A4ABB3B9705CF5C4D /* RouteLensCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F92262508B3FFD1B5E0EF9 /* RouteLensCommands.swift */; };
+		AD7B0560D0F395E3711DD940 /* InspectorComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713F91C1B9EE2B139CA13E48 /* InspectorComponents.swift */; };
+		B14E3F80FC6F2C37DD5E7905 /* BackgroundExtensionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218D0639120E59A28BBBE516 /* BackgroundExtensionView.swift */; };
+		BB87211BBD793E5D77C26EAD /* EventInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00C4DCE2D734FEA6F038958 /* EventInspector.swift */; };
+		D985446E082D1B9D6ACA3616 /* DataTableCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98CC11A9E2546E9CAA9EE39 /* DataTableCoordinator.swift */; };
+		E56EB33DC4A90613C10C6573 /* FloatingControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3123FF2818777594DE1514 /* FloatingControls.swift */; };
+		E977CD5EB4DDB07D74168555 /* RouteLensCore in Frameworks */ = {isa = PBXBuildFile; productRef = 40A27F460B1875659FE7F77F /* RouteLensCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E2F7EFAFA9B816CA16EFE3FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FCA76224014B12A091DEDD15 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 86B5195867BB111FA46A9476;
+			remoteInfo = RouteLens;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0DBC82035540762CD1394FCB /* Cadence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cadence.swift; sourceTree = "<group>"; };
+		1802F29B3884D4A986D06653 /* LensRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensRowView.swift; sourceTree = "<group>"; };
+		1A0C0E18939F2507831523E2 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		218D0639120E59A28BBBE516 /* BackgroundExtensionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundExtensionView.swift; sourceTree = "<group>"; };
+		26F92262508B3FFD1B5E0EF9 /* RouteLensCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteLensCommands.swift; sourceTree = "<group>"; };
+		29F67C581DE534FB10D85656 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		2C51F7CB11F85CDF68D00B15 /* RouteLensTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RouteLensTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E300A49CBE2492CED137162 /* TableSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableSupport.swift; sourceTree = "<group>"; };
+		437E86CA068AF3845F5E9766 /* RouteLens.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RouteLens.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4F63E14DB0FDEB46A09EE7F8 /* LensTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensTableView.swift; sourceTree = "<group>"; };
+		544BC002C01F039BBE4697B5 /* RouteLensPresentation */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RouteLensPresentation; path = Packages/RouteLensPresentation; sourceTree = SOURCE_ROOT; };
+		5BE8B6E7EAB903DBFFF9E622 /* LensCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensCellView.swift; sourceTree = "<group>"; };
+		5FF0C4E6CE7C081FFE96B4DD /* InterfaceInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterfaceInspector.swift; sourceTree = "<group>"; };
+		69569166C574224BBFC0A6A8 /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
+		713F91C1B9EE2B139CA13E48 /* InspectorComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorComponents.swift; sourceTree = "<group>"; };
+		80EAE843D65E8613DB5A32FB /* SocketInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocketInspector.swift; sourceTree = "<group>"; };
+		82510D06D6C0534049E32EA7 /* SurfaceTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceTableView.swift; sourceTree = "<group>"; };
+		8503E569FD2DDEF9E5008DB9 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
+		8ED2F648DAEA0A230A8731A8 /* DataTableCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataTableCoordinatorTests.swift; sourceTree = "<group>"; };
+		A66BAA808FBD2075E3516A23 /* DataTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataTable.swift; sourceTree = "<group>"; };
+		A98CC11A9E2546E9CAA9EE39 /* DataTableCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataTableCoordinator.swift; sourceTree = "<group>"; };
+		B52B59FD1408B574A4AB29EC /* RouteLensApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteLensApp.swift; sourceTree = "<group>"; };
+		B74918C911408647AF5F256A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BA15E290D3E87170A4878F50 /* RouteLensCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RouteLensCore; path = Packages/RouteLensCore; sourceTree = SOURCE_ROOT; };
+		CC19C1F579D2491A1D19BAD0 /* RouteInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteInspector.swift; sourceTree = "<group>"; };
+		CCD72C3A4F981FE710C7FE43 /* MenuBarStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarStatusView.swift; sourceTree = "<group>"; };
+		CE3123FF2818777594DE1514 /* FloatingControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingControls.swift; sourceTree = "<group>"; };
+		D5242E2F2952D746D9FD031A /* NeighborInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeighborInspector.swift; sourceTree = "<group>"; };
+		DDFDC6C7578496467D4E1947 /* RouteFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteFixtures.swift; sourceTree = "<group>"; };
+		E00C4DCE2D734FEA6F038958 /* EventInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventInspector.swift; sourceTree = "<group>"; };
+		E67CD1588EF69FAE5D5170FB /* InspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorView.swift; sourceTree = "<group>"; };
+		EA324DD565ECCA4C722741D7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4B838A427904FDD059253B08 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E977CD5EB4DDB07D74168555 /* RouteLensCore in Frameworks */,
+				8CD7C06AE0DB61BA237BF562 /* RouteLensPresentation in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		063CD9C86EC0CAA7D16F4266 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B74918C911408647AF5F256A /* ContentView.swift */,
+				CE3123FF2818777594DE1514 /* FloatingControls.swift */,
+				713F91C1B9EE2B139CA13E48 /* InspectorComponents.swift */,
+				E67CD1588EF69FAE5D5170FB /* InspectorView.swift */,
+				CCD72C3A4F981FE710C7FE43 /* MenuBarStatusView.swift */,
+				1A0C0E18939F2507831523E2 /* RootView.swift */,
+				82510D06D6C0534049E32EA7 /* SurfaceTableView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		3612FBF722D458C99CD25255 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				AE7BAC86E4D0E7E54491978B /* RouteLensTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		740F646C66DF81B6BB2F2481 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				437E86CA068AF3845F5E9766 /* RouteLens.app */,
+				2C51F7CB11F85CDF68D00B15 /* RouteLensTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8BDC0DB79F53824133E1233A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BDC7740E54E776B13DC4F4D8 /* Resources */,
+				BC91C5908FB24AC546B03C2A /* Support */,
+				9B15132EA2E174EBB356C4A9 /* Surfaces */,
+				B965A9DFBFB044C5B7185A32 /* Tables */,
+				063CD9C86EC0CAA7D16F4266 /* Views */,
+				29F67C581DE534FB10D85656 /* AppModel.swift */,
+				B52B59FD1408B574A4AB29EC /* RouteLensApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		9B15132EA2E174EBB356C4A9 /* Surfaces */ = {
+			isa = PBXGroup;
+			children = (
+				E00C4DCE2D734FEA6F038958 /* EventInspector.swift */,
+				5FF0C4E6CE7C081FFE96B4DD /* InterfaceInspector.swift */,
+				D5242E2F2952D746D9FD031A /* NeighborInspector.swift */,
+				CC19C1F579D2491A1D19BAD0 /* RouteInspector.swift */,
+				80EAE843D65E8613DB5A32FB /* SocketInspector.swift */,
+			);
+			path = Surfaces;
+			sourceTree = "<group>";
+		};
+		AE7BAC86E4D0E7E54491978B /* RouteLensTests */ = {
+			isa = PBXGroup;
+			children = (
+				8503E569FD2DDEF9E5008DB9 /* AppModelTests.swift */,
+				8ED2F648DAEA0A230A8731A8 /* DataTableCoordinatorTests.swift */,
+				DDFDC6C7578496467D4E1947 /* RouteFixtures.swift */,
+			);
+			path = RouteLensTests;
+			sourceTree = "<group>";
+		};
+		B965A9DFBFB044C5B7185A32 /* Tables */ = {
+			isa = PBXGroup;
+			children = (
+				A66BAA808FBD2075E3516A23 /* DataTable.swift */,
+				A98CC11A9E2546E9CAA9EE39 /* DataTableCoordinator.swift */,
+				5BE8B6E7EAB903DBFFF9E622 /* LensCellView.swift */,
+				1802F29B3884D4A986D06653 /* LensRowView.swift */,
+				4F63E14DB0FDEB46A09EE7F8 /* LensTableView.swift */,
+				3E300A49CBE2492CED137162 /* TableSupport.swift */,
+			);
+			path = Tables;
+			sourceTree = "<group>";
+		};
+		B977DC8DB767B7B882921602 = {
+			isa = PBXGroup;
+			children = (
+				8BDC0DB79F53824133E1233A /* App */,
+				C03FC977CF033F4776E14AA0 /* Packages */,
+				3612FBF722D458C99CD25255 /* Tests */,
+				740F646C66DF81B6BB2F2481 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BC91C5908FB24AC546B03C2A /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				218D0639120E59A28BBBE516 /* BackgroundExtensionView.swift */,
+				0DBC82035540762CD1394FCB /* Cadence.swift */,
+				69569166C574224BBFC0A6A8 /* MenuBarController.swift */,
+				26F92262508B3FFD1B5E0EF9 /* RouteLensCommands.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		BDC7740E54E776B13DC4F4D8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				EA324DD565ECCA4C722741D7 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C03FC977CF033F4776E14AA0 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				BA15E290D3E87170A4878F50 /* RouteLensCore */,
+				544BC002C01F039BBE4697B5 /* RouteLensPresentation */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1FA2A4367753512A38A3AD8C /* RouteLensTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12D945AEDC9DD9D0E9AAE74B /* Build configuration list for PBXNativeTarget "RouteLensTests" */;
+			buildPhases = (
+				882B79D933D86C7F7C7ABD6F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				06BD7D2EBD53075841974373 /* PBXTargetDependency */,
+			);
+			name = RouteLensTests;
+			packageProductDependencies = (
+			);
+			productName = RouteLensTests;
+			productReference = 2C51F7CB11F85CDF68D00B15 /* RouteLensTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		86B5195867BB111FA46A9476 /* RouteLens */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5B677593205FE3B8E87E18D /* Build configuration list for PBXNativeTarget "RouteLens" */;
+			buildPhases = (
+				B359797CD90EF20E180A5133 /* Sources */,
+				306DF4A32717CE411361D8A0 /* Resources */,
+				4B838A427904FDD059253B08 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RouteLens;
+			packageProductDependencies = (
+				40A27F460B1875659FE7F77F /* RouteLensCore */,
+				BBE47B1D171D2464D866F852 /* RouteLensPresentation */,
+			);
+			productName = RouteLens;
+			productReference = 437E86CA068AF3845F5E9766 /* RouteLens.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FCA76224014B12A091DEDD15 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					1FA2A4367753512A38A3AD8C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					86B5195867BB111FA46A9476 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = D1C1289DE3D332EF3570610F /* Build configuration list for PBXProject "RouteLens" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B977DC8DB767B7B882921602;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C9A908DB8E3EA5AEB9ACBC21 /* XCLocalSwiftPackageReference "Packages/RouteLensCore" */,
+				22D9066A2CA8D2F44918951C /* XCLocalSwiftPackageReference "Packages/RouteLensPresentation" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 740F646C66DF81B6BB2F2481 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				86B5195867BB111FA46A9476 /* RouteLens */,
+				1FA2A4367753512A38A3AD8C /* RouteLensTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		306DF4A32717CE411361D8A0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				060F3C5446B5D0CCE38EB2FE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		882B79D933D86C7F7C7ABD6F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				237289FD7713E03747E362B0 /* AppModelTests.swift in Sources */,
+				12241A6A1CA88DEA30010F52 /* DataTableCoordinatorTests.swift in Sources */,
+				439714B4D337F0B346BC6FCD /* RouteFixtures.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B359797CD90EF20E180A5133 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8317D495B255512C0F210163 /* AppModel.swift in Sources */,
+				B14E3F80FC6F2C37DD5E7905 /* BackgroundExtensionView.swift in Sources */,
+				0C58C92282B5F36C3E9B6F23 /* Cadence.swift in Sources */,
+				2B311FB72521A201A64E2772 /* ContentView.swift in Sources */,
+				1C89D5D46C0D77329E43B27B /* DataTable.swift in Sources */,
+				D985446E082D1B9D6ACA3616 /* DataTableCoordinator.swift in Sources */,
+				BB87211BBD793E5D77C26EAD /* EventInspector.swift in Sources */,
+				E56EB33DC4A90613C10C6573 /* FloatingControls.swift in Sources */,
+				AD7B0560D0F395E3711DD940 /* InspectorComponents.swift in Sources */,
+				066C0B889F807B85FE693AEC /* InspectorView.swift in Sources */,
+				752DCFEE2BF4DD0C45A58D5F /* InterfaceInspector.swift in Sources */,
+				7765F4520AAAD4F74ECFB85A /* LensCellView.swift in Sources */,
+				2C730309C0B035A9780B914F /* LensRowView.swift in Sources */,
+				14337175E4DA18B7CE47B38D /* LensTableView.swift in Sources */,
+				97C1D163D4232CAC5561D866 /* MenuBarController.swift in Sources */,
+				9BD11232956D1EA4E0B51F23 /* MenuBarStatusView.swift in Sources */,
+				6F21AD9C5585A7AEE048831D /* NeighborInspector.swift in Sources */,
+				2C210A75F1DBEFBC50D8CF77 /* RootView.swift in Sources */,
+				2BA8D78A3985177D0151A645 /* RouteInspector.swift in Sources */,
+				17714A04DD75188344C36E7E /* RouteLensApp.swift in Sources */,
+				9E92D74A4ABB3B9705CF5C4D /* RouteLensCommands.swift in Sources */,
+				1F0A1DD81D8042F6752A871F /* SocketInspector.swift in Sources */,
+				77B230383133F3E917BEFBE7 /* SurfaceTableView.swift in Sources */,
+				96966579E3DE71CCCF719D7B /* TableSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		06BD7D2EBD53075841974373 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 86B5195867BB111FA46A9476 /* RouteLens */;
+			targetProxy = E2F7EFAFA9B816CA16EFE3FC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		015F776AC9A0DB43A2570CDF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		2F4057906F7CA054D74A9B79 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/RouteLens.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = RouteLens;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_LSUIElement = NO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Chiranjeevi Uddanti. All rights reserved.";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.routelens.RouteLens;
+				PRODUCT_NAME = RouteLens;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		3B5090E05233C9818A7B98B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.routelens.RouteLensTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RouteLens.app/Contents/MacOS/RouteLens";
+			};
+			name = Release;
+		};
+		4FA8CF9EB23FE5355A178036 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.routelens.RouteLensTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RouteLens.app/Contents/MacOS/RouteLens";
+			};
+			name = Debug;
+		};
+		B910A29E95FA2C1C12988060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		F9AEBD5DB32EA5D2741DE878 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/RouteLens.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = RouteLens;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_LSUIElement = NO;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Chiranjeevi Uddanti. All rights reserved.";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.routelens.RouteLens;
+				PRODUCT_NAME = RouteLens;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12D945AEDC9DD9D0E9AAE74B /* Build configuration list for PBXNativeTarget "RouteLensTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FA8CF9EB23FE5355A178036 /* Debug */,
+				3B5090E05233C9818A7B98B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A5B677593205FE3B8E87E18D /* Build configuration list for PBXNativeTarget "RouteLens" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F4057906F7CA054D74A9B79 /* Debug */,
+				F9AEBD5DB32EA5D2741DE878 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D1C1289DE3D332EF3570610F /* Build configuration list for PBXProject "RouteLens" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B910A29E95FA2C1C12988060 /* Debug */,
+				015F776AC9A0DB43A2570CDF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		22D9066A2CA8D2F44918951C /* XCLocalSwiftPackageReference "Packages/RouteLensPresentation" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/RouteLensPresentation;
+		};
+		C9A908DB8E3EA5AEB9ACBC21 /* XCLocalSwiftPackageReference "Packages/RouteLensCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/RouteLensCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		40A27F460B1875659FE7F77F /* RouteLensCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RouteLensCore;
+		};
+		BBE47B1D171D2464D866F852 /* RouteLensPresentation */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RouteLensPresentation;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = FCA76224014B12A091DEDD15 /* Project object */;
+}
