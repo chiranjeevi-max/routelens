@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    name: Archive and publish
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Tests
+        run: swift test --package-path Packages/RouteLensCore -Xswiftc -warnings-as-errors
+
+      - name: Presentation package tests
+        run: swift test --package-path Packages/RouteLensPresentation -Xswiftc -warnings-as-errors
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Application unit tests
+        run: |
+          xcodebuild \
+            -project RouteLens.xcodeproj \
+            -scheme RouteLens \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -derivedDataPath build \
+            test
+
+      - name: Archive
+        run: |
+          xcodebuild \
+            -project RouteLens.xcodeproj \
+            -scheme RouteLens \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -archivePath build/RouteLens.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            archive
+
+      - name: Package
+        run: |
+          APP="build/RouteLens.xcarchive/Products/Applications/RouteLens.app"
+          test -d "$APP"
+          SAFE_REF="${GITHUB_REF_NAME//\//-}"
+          ASSET="RouteLens-${SAFE_REF}-unsigned.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "build/$ASSET"
+          echo "ASSET=$ASSET" >> "$GITHUB_ENV"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RouteLens-unsigned
+          path: build/RouteLens-*-unsigned.zip
+          if-no-files-found: error
+
+      - name: Create draft pre-release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "build/$ASSET" --clobber
+          else
+            ARGS=(--draft --title "RouteLens $GITHUB_REF_NAME" --generate-notes)
+            if [[ "$GITHUB_REF_NAME" == v0.* ]]; then ARGS+=(--prerelease); fi
+            gh release create "$GITHUB_REF_NAME" "build/$ASSET" "${ARGS[@]}"
+          fi
