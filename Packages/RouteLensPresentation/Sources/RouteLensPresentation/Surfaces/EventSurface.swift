@@ -81,21 +81,10 @@ public struct EventSurface: SurfaceDefinition, Sendable {
     }
 
     public func filterFields(for event: RouteEvent) -> FilterFields {
-        let interfaceValues = interfaceFilter(for: event).map { [$0] } ?? []
-
-        var addressValues: [String] = []
-        if let destination = event.destination {
-            addressValues.append(destination.description)
-        }
-        if let gateway = event.gateway {
-            addressValues.append(gateway.description)
-        }
-
-        return FilterFields(
-            all: [event.kind.rawValue, event.eventFlags.description] + interfaceValues + addressValues,
-            address: addressValues,
-            interface: interfaceValues,
-            process: []
+        FilterFields(
+            all: [event.kind.rawValue, event.eventFlags.description],
+            address: [event.destination, event.gateway].compactMap { $0?.description },
+            interface: FilterFields.interfaceValues(name: event.interfaceName, index: event.interfaceIndex)
         )
     }
 
@@ -142,16 +131,6 @@ public struct EventSurface: SurfaceDefinition, Sendable {
             title: "No matching events",
             message: "No event matches “\(query.text)”."
         )
-    }
-
-    public func filterValue(for action: TableContextAction, row: RouteEvent) -> (scope: FilterScope, text: String)? {
-        guard action == .filterInterface, let text = interfaceFilter(for: row) else { return nil }
-        return (.interface, text)
-    }
-
-    private func interfaceFilter(for event: RouteEvent) -> String? {
-        if let name = event.interfaceName, !name.isEmpty { return name }
-        return event.interfaceIndex == 0 ? nil : "#\(event.interfaceIndex)"
     }
 
     public static func kindTone(_ kind: RouteEvent.Kind) -> BadgeTone {

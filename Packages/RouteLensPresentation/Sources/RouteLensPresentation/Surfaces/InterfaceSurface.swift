@@ -105,17 +105,14 @@ public struct InterfaceSurface: SurfaceDefinition, Sendable {
     }
 
     public func filterFields(for interface: InterfaceSnapshot) -> FilterFields {
-        let addresses = interface.addresses.map(\.cidrText)
-        var allValues = [interface.name, interface.kind.name, interface.flags.description]
-        if let macAddress = interface.macAddress {
-            allValues.append(macAddress)
+        var additional = [interface.kind.name, interface.flags.description]
+        if let macAddress = interface.macAddress, !macAddress.isEmpty {
+            additional.append(macAddress)
         }
-        allValues.append(contentsOf: addresses)
         return FilterFields(
-            all: allValues,
-            address: addresses,
-            interface: [interface.name],
-            process: []
+            all: additional,
+            address: interface.addresses.map(\.cidrText),
+            interface: FilterFields.interfaceValues(name: interface.name, index: interface.index)
         )
     }
 
@@ -172,11 +169,6 @@ public struct InterfaceSurface: SurfaceDefinition, Sendable {
             title: "No matching interfaces",
             message: "No interface matches “\(query.text)”."
         )
-    }
-
-    public func filterValue(for action: TableContextAction, row: InterfaceSnapshot) -> (scope: FilterScope, text: String)? {
-        guard action == .filterInterface else { return nil }
-        return (.interface, row.name)
     }
 
     public static func statusTone(_ interface: InterfaceSnapshot) -> BadgeTone {

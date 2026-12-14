@@ -7,7 +7,11 @@ public struct SocketSurface: SurfaceDefinition, Sendable {
 
     public static let supportedFilterScopes: Set<FilterScope> = [.all, .address, .process]
 
-    public init() {}
+    private let scan: SocketScanStatus
+
+    public init(snapshot: TelemetrySnapshot = .empty) {
+        scan = SocketScanStatus(snapshot: snapshot)
+    }
 
     public var surface: Surface { .sockets }
 
@@ -88,30 +92,18 @@ public struct SocketSurface: SurfaceDefinition, Sendable {
     }
 
     public func filterFields(for socket: SocketEntry) -> FilterFields {
-        var addressValues = [socket.local.description]
-        var allValues = [
-            socket.process.name,
-            socket.transport.name,
-            socket.stateText,
-            socket.local.description,
-            socket.addressFamily.name
-        ]
-        if let executablePath = socket.process.executablePath {
-            allValues.append(executablePath)
+        var process = [socket.process.name, String(socket.process.pid)]
+        if let path = socket.process.executablePath, !path.isEmpty {
+            process.append(path)
         }
-        if let remote = socket.remote {
-            addressValues.append(remote.description)
-            allValues.append(remote.description)
-        }
-        var processValues = [socket.process.name, "\(socket.process.pid)"]
-        if let executablePath = socket.process.executablePath {
-            processValues.append(executablePath)
+        var additional = [socket.transport.name, socket.addressFamily.name]
+        if let state = socket.state {
+            additional.append(state.name)
         }
         return FilterFields(
-            all: allValues,
-            address: addressValues,
-            interface: [],
-            process: processValues
+            all: additional,
+            address: [socket.local.filterText, socket.remote?.filterText].compactMap { $0 },
+            process: process
         )
     }
 
@@ -145,23 +137,7 @@ public struct SocketSurface: SurfaceDefinition, Sendable {
     }
 
     public func emptyState(for query: SurfaceQuery) -> SurfaceEmptyState {
-        if !query.isActive {
-            return SurfaceEmptyState(
-                symbol: "cable.connector.slash",
-                title: "Waiting for socket scan",
-                message: "Socket attribution appears after the first successful process scan."
-            )
-        }
-        return SurfaceEmptyState(
-            symbol: "cable.connector.slash",
-            title: "No matching sockets",
-            message: "No socket matches “\(query.text)”."
-        )
-    }
-
-    public func filterValue(for action: TableContextAction, row: SocketEntry) -> (scope: FilterScope, text: String)? {
-        guard action == .filterProcess else { return nil }
-        return (.process, row.process.name)
+        scan.emptyState(for: query)
     }
 
     public func revealURL(for action: TableContextAction, row: SocketEntry) -> URL? {
@@ -176,6 +152,16 @@ public struct SocketSurface: SurfaceDefinition, Sendable {
         case .timeWait, .closeWait, .finWait1, .finWait2, .closing, .lastAck: .warning
         case .synSent, .synReceived: .accent
         case .closed, .unknown, nil: .neutral
+        }
+    }
+}
+
+private extension SocketEndpoint {
+    var filterText: String? {
+        switch host {
+        case .ip: description
+        case .unixPath(let path): path.isEmpty ? nil : path
+        case .unspecified: nil
         }
     }
 }

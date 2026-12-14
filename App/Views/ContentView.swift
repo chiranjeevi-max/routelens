@@ -18,20 +18,17 @@ struct ContentView: View {
                     if !model.issues.isEmpty {
                         IssueBanner(issues: model.issues)
                     }
-                    if model.surface == .sockets, let sample = model.restrictedProcessSample {
-                        SocketRestrictionBanner(summary: sample, tooltip: model.restrictedProcessTooltip)
+                    if model.surface == .sockets, let sample = model.socketStatus.restrictionSummary {
+                        SocketRestrictionBanner(summary: sample, tooltip: model.socketStatus.restrictionTooltip)
                     }
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                StatusBar()
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                Color.clear.frame(height: FloatingControls.reservedHeight)
-            }
-            .overlay(alignment: .bottom) {
-                FloatingControls()
-                    .padding(.bottom, 40)
+                VStack(spacing: 0) {
+                    FloatingControls()
+                        .padding(.vertical, 8)
+                    StatusBar()
+                }
             }
             .navigationTitle(model.surface.title)
             .navigationSubtitle(model.statusLine)

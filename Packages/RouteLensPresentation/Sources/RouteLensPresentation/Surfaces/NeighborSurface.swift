@@ -74,20 +74,14 @@ public struct NeighborSurface: SurfaceDefinition, Sendable {
     }
 
     public func filterFields(for neighbor: NeighborEntry) -> FilterFields {
-        var allValues = [
-            neighbor.address.description,
-            neighbor.interfaceText,
-            neighbor.state.rawValue,
-            neighbor.flags.description
-        ]
-        if let linkLayerAddress = neighbor.linkLayerAddress {
-            allValues.append(linkLayerAddress)
+        var additional = [neighbor.state.rawValue, neighbor.flags.description]
+        if !neighbor.linkLayerAddressHidden, let address = neighbor.linkLayerAddress, !address.isEmpty {
+            additional.append(address)
         }
         return FilterFields(
-            all: allValues,
+            all: additional,
             address: [neighbor.address.description],
-            interface: [neighbor.interfaceText],
-            process: []
+            interface: FilterFields.interfaceValues(name: neighbor.interfaceName, index: neighbor.interfaceIndex)
         )
     }
 
@@ -129,11 +123,6 @@ public struct NeighborSurface: SurfaceDefinition, Sendable {
             title: "No matching neighbors",
             message: "No neighbor matches “\(query.text)”."
         )
-    }
-
-    public func filterValue(for action: TableContextAction, row: NeighborEntry) -> (scope: FilterScope, text: String)? {
-        guard action == .filterInterface else { return nil }
-        return (.interface, row.interfaceText)
     }
 
     public static func stateTone(_ state: NeighborEntry.State) -> BadgeTone {

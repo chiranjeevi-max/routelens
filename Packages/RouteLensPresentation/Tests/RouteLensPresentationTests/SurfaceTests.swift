@@ -368,8 +368,11 @@ struct SurfaceTests {
         ]
 
         for (surface, fields) in cases {
+            let all = Set(fields.all)
             for scope in surface.supportedFilterScopes {
-                #expect(!fields.values(for: scope).isEmpty, "\(surface) advertises \(scope)")
+                let terms = fields.values(for: scope)
+                #expect(!terms.isEmpty, "\(surface) advertises \(scope)")
+                #expect(all.isSuperset(of: terms), "\(surface) omits \(scope) terms from All Fields")
             }
             for scope in FilterScope.allCases where !surface.supportedFilterScopes.contains(scope) {
                 #expect(fields.values(for: scope).isEmpty, "\(surface) hides \(scope)")
@@ -461,6 +464,63 @@ struct SurfaceTests {
         #expect(definition.filterFields(for: withoutAddress).address.isEmpty)
         #expect(definition.filterFields(for: withoutAddress).interface.isEmpty)
         #expect(!definition.filterFields(for: withoutAddress).all.isEmpty)
+    }
+
+    @Test func socketSearchDistinguishesMissingDataFromLiteralPaths() throws {
+        let definition = SocketSurface()
+        func row(_ pid: Int32, _ host: SocketEndpoint.Host, transport: SocketTransport = .unix) -> SocketEntry {
+            SocketEntry(
+                process: ProcessIdentity(pid: pid, name: "example", executablePath: ""),
+                fileDescriptor: 3, addressFamily: transport == .unix ? .unix : .ipv4,
+                transport: transport, state: nil, local: SocketEndpoint(host: host),
+                remote: nil, receiveBufferBytes: 0, sendBufferBytes: 0
+            )
+        }
+        let udp = row(73129, .unspecified, transport: .udp)
+        let rows = [
+            udp,
+            row(2, .unixPath("")),
+            row(3, .unixPath("/tmp/—*(unbound)")),
+            row(4, .ip(try ip("0.0.0.0")), transport: .udp)
+        ]
+        let source = snapshot(sockets: rows)
+
+        func matches(_ text: String, _ scope: FilterScope) -> [Int32] {
+            definition.preparedRows(
+                from: source, events: [], query: SurfaceQuery(text: text, scope: scope), sort: definition.defaultSort
+            ).map(\.process.pid)
+        }
+
+        for term in ["—", "*", "(unbound)"] {
+            #expect(matches(term, .all) == [3])
+            #expect(matches(term, .address) == [3])
+        }
+        #expect(matches("73129", .all) == [73129])
+        #expect(matches("73129", .address).isEmpty)
+        #expect(matches("0.0.0.0", .address) == [4])
+        #expect(matches("udp", .all) == [4, 73129])
+        #expect(!definition.filterFields(for: udp).process.contains(""))
+    }
+
+    @Test func hiddenNeighborAddressesAreExcludedFromSearch() throws {
+        let address = "3c:22:fb:aa:bb:cc"
+        let visible = try neighbor("192.168.1.20", link: address)
+        let hidden = try neighbor("192.168.1.20", link: address, hidden: true)
+        let query = SurfaceQuery(text: address, scope: .all)
+        #expect(query.matches(NeighborSurface().filterFields(for: visible)))
+        #expect(!query.matches(NeighborSurface().filterFields(for: hidden)))
+    }
+
+    @Test func interfaceFiltersUseRealNamesOrNonzeroIndexes() throws {
+        let definition = RouteSurface(family: .v4)
+        let unknown = try route("10.0.0.0", prefix: 24, interface: nil, index: 0)
+        #expect(!definition.availableActions(for: unknown).contains(.filterInterface))
+        #expect(!SurfaceQuery(text: "#0", scope: .all).matches(definition.filterFields(for: unknown)))
+
+        let indexed = try route("10.0.0.0", prefix: 24, interface: "", index: 7)
+        let query = SurfaceQuery(text: "#7", scope: .interface)
+        #expect(definition.resolve(.filterInterface, for: indexed) == .filter(query))
+        #expect(query.matches(definition.filterFields(for: indexed)))
     }
 
     @Test func displayPlaceholdersAreNotSearchable() throws {
@@ -623,7 +683,7 @@ struct SurfaceTests {
         _ destination: String,
         prefix: Int,
         gateway: String? = nil,
-        interface: String = "en0",
+        interface: String? = "en0",
         index: UInt16 = 1,
         flags: RouteFlags = [.up, .static],
         hopCount: UInt32? = nil
@@ -696,13 +756,15 @@ struct SurfaceTests {
     private func neighbor(
         _ address: String,
         interface: String = "en0",
-        link: String? = "3c:22:fb:aa:bb:cc"
+        link: String? = "3c:22:fb:aa:bb:cc",
+        hidden: Bool = false
     ) throws -> NeighborEntry {
         NeighborEntry(
             address: try ip(address),
             interfaceIndex: interface == "en0" ? 1 : 2,
             interfaceName: interface,
             linkLayerAddress: link,
+            linkLayerAddressHidden: hidden,
             flags: [.linkInfo],
             state: .reachable,
             expireAt: nil,

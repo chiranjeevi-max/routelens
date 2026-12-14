@@ -61,6 +61,29 @@ struct AppModelTests {
         #expect(model.selection == nil)
     }
 
+    @Test func switchingFromProcessToAllFieldsPreservesSelectionForPIDSearch() {
+        let socket = SocketEntry(
+            process: ProcessIdentity(pid: 73129, name: "example", executablePath: nil),
+            fileDescriptor: 3, addressFamily: .ipv4, transport: .udp, state: nil,
+            local: .any, remote: nil, receiveBufferBytes: 0, sendBufferBytes: 0
+        )
+        let model = AppModel()
+        model.surface = .sockets
+        model.apply(TelemetrySnapshot(
+            routes: [], neighbors: [], interfaces: [], path: .unknown,
+            sockets: SocketInventory(sockets: [socket], restrictedProcesses: [], stats: .empty, capturedAt: .now),
+            capturedAt: .now, captureDuration: 0, issues: []
+        ))
+        model.filterScope = .process
+        model.filterText = "73129"
+        model.selection = .socket(socket.id)
+        #expect(model.hasSelection)
+
+        model.filterScope = .all
+        #expect(model.selection == .socket(socket.id))
+        #expect(model.hasSelection)
+    }
+
     @Test func copyActionsDependOnTheSelectedRoute() throws {
         let model = AppModel()
         let network = try RouteFixtures.route("10.0.0.0", prefix: 24)

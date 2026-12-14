@@ -124,17 +124,10 @@ struct SidebarView: View {
                     .font(.caption)
                 Spacer(minLength: 0)
             }
-            if let restriction = model.socketRestrictionText {
-                Text(restriction)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-            } else if !model.sidebarProcessLine.isEmpty {
-                Text(model.sidebarProcessLine)
-                    .font(.caption2.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
+            Text(model.socketStatus.sidebarLine)
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
         }
         .padding(.horizontal, 12)
         .padding(.bottom, 8)

@@ -146,6 +146,10 @@ The kernel returns `EPERM` for processes owned by other users unless RouteLens r
 
 `SurfaceDefinition.supportedFilterScopes` determines which fields can be searched. Routes, interfaces, neighbors, and events support address and interface searches. Sockets support address and process searches. Switching surfaces resets an unsupported scope to all fields. `AppModel` applies scope and text together before `SurfaceContent` checks whether the selection is still visible. If a route's flags change, the replacement must be unique in the full snapshot.
 
+`FilterFields` combines scoped values with the surface’s additional terms for All Fields. The first process or interface value also supplies the corresponding context menu filter. An unnamed interface uses its nonzero index. Socket search uses actual states and endpoints so a missing value cannot match its display placeholder.
+
+The socket table, sidebar, and status bar use `SocketScanStatus`. Before the first successful scan, the inventory has no capture time and a socket issue indicates failure. A skipped or failed scan keeps the previous inventory and its process counts. The issue banner reports failures. A filter explains an empty table only when the inventory contains rows.
+
 Each surface resolves actions against a specific row. The inspector and keyboard shortcuts use the selection. Each context menu item stores the clicked row's identifier so it can look up the current row after the menu closes. If the row disappears or loses the data the action needs, the action does nothing.
 
 `DataTable<Row>` is an `NSViewRepresentable` over `NSScrollView` + `LensTableView`.

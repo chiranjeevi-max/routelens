@@ -97,17 +97,14 @@ public struct RouteSurface: SurfaceDefinition, Sendable {
     }
 
     public func filterFields(for route: RouteEntry) -> FilterFields {
-        var addressValues = [route.destinationText]
-        var allValues = [route.destinationText, route.interfaceText, route.flags.description]
+        var addresses = [route.destinationText]
         if let gateway = route.gateway {
-            addressValues.append(gateway.description)
-            allValues.append(gateway.description)
+            addresses.append(gateway.description)
         }
         return FilterFields(
-            all: allValues,
-            address: addressValues,
-            interface: [route.interfaceText],
-            process: []
+            all: [route.flags.description],
+            address: addresses,
+            interface: FilterFields.interfaceValues(name: route.interfaceName, index: route.interfaceIndex)
         )
     }
 
@@ -156,11 +153,6 @@ public struct RouteSurface: SurfaceDefinition, Sendable {
             title: "No matching routes",
             message: "No route matches “\(query.text)”."
         )
-    }
-
-    public func filterValue(for action: TableContextAction, row: RouteEntry) -> (scope: FilterScope, text: String)? {
-        guard action == .filterInterface else { return nil }
-        return (.interface, row.interfaceText)
     }
 
     public static func flagsTone(_ flags: RouteFlags) -> BadgeTone {

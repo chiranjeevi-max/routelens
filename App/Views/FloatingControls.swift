@@ -38,8 +38,6 @@ extension View {
 }
 
 struct FloatingControls: View {
-    static let reservedHeight: CGFloat = 56
-
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var filterFocused: Bool
@@ -51,6 +49,7 @@ struct FloatingControls: View {
         GlassEffectContainer(spacing: 10) {
             HStack(spacing: 8) {
                 pauseControl
+                    .fixedSize()
                 filterControl
                 clearControl
             }
@@ -102,7 +101,7 @@ struct FloatingControls: View {
                 .textFieldStyle(.plain)
                 .font(.callout)
                 .focused($filterFocused)
-                .frame(width: 186)
+                .frame(minWidth: 60, idealWidth: 186, maxWidth: 186)
                 .onExitCommand {
                     filterFocused = false
                 }
@@ -172,32 +171,35 @@ struct StatusBar: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        let scan = model.socketStatus
+        let summary = scan.statusLine
+        let status = model.statusLine
         HStack(spacing: 10) {
             HStack(spacing: 5) {
                 Circle()
                     .fill(model.isPaused ? Color.orange : Color.green)
                     .frame(width: 6, height: 6)
-                Text(model.statusLine)
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                ViewThatFits(in: .horizontal) {
+                    Text(status).fixedSize()
+                    Text(model.captureStatus)
+                }
+                .help(status)
             }
 
             Spacer(minLength: 12)
 
-            if let restriction = model.socketRestrictionText {
-                Label(restriction, systemImage: "lock")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .help(restriction)
-            } else if !model.socketStatsLine.isEmpty {
-                Text(model.socketStatsLine)
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
+            Group {
+                if scan.isRestricted {
+                    Label(summary, systemImage: "lock")
+                } else {
+                    Text(summary)
+                }
             }
+            .help(summary)
         }
+        .font(.caption.monospacedDigit())
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
         .padding(.horizontal, 12)
         .frame(minHeight: 26)
         .background {
@@ -211,8 +213,8 @@ struct StatusBar: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(model.statusLine)
-        .accessibilityValue(model.socketStatsLine)
+        .accessibilityLabel(status)
+        .accessibilityValue(summary)
     }
 }
 
