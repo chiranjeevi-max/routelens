@@ -2,6 +2,12 @@
 
 All notable changes to RouteLens are documented here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Fixed
+
+- A failed socket scan keeps the last successful inventory and its selection visible. The warning stays until the next successful scan.
+
 ## [0.0.1] - 2026-12-13
 
 First public alpha. Distributed as an unsigned development build; not notarized.
