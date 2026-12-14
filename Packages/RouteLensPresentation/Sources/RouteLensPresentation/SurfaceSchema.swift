@@ -21,21 +21,37 @@ public enum FilterScope: String, CaseIterable, Identifiable, Sendable {
 
 /// The searchable text for one row, grouped by filter scope.
 public struct FilterFields: Sendable {
-    public let all: [String]
+    private let additional: [String]
     public let address: [String]
     public let interface: [String]
     public let process: [String]
 
+    public var all: [String] {
+        var fields: [String] = []
+        fields.reserveCapacity(additional.count + address.count + interface.count + process.count)
+        fields.append(contentsOf: additional)
+        fields.append(contentsOf: address)
+        fields.append(contentsOf: interface)
+        fields.append(contentsOf: process)
+        return fields
+    }
+
+    /// All Fields includes every scoped value. Supply only additional terms in `all`.
     public init(
         all: [String] = [],
         address: [String] = [],
         interface: [String] = [],
         process: [String] = []
     ) {
-        self.all = all
+        additional = all
         self.address = address
         self.interface = interface
         self.process = process
+    }
+
+    static func interfaceValues(name: String?, index: UInt16) -> [String] {
+        if let name, !name.isEmpty { return [name] }
+        return index == 0 ? [] : ["#\(index)"]
     }
 
     public func values(for scope: FilterScope) -> [String] {
@@ -224,7 +240,6 @@ public protocol SurfaceDefinition {
     func copyCIDR(_ row: Row) -> String?
     func json(for row: Row) -> [String: Any]
     func emptyState(for query: SurfaceQuery) -> SurfaceEmptyState
-    func filterValue(for action: TableContextAction, row: Row) -> (scope: FilterScope, text: String)?
     func revealURL(for action: TableContextAction, row: Row) -> URL?
 }
 
@@ -281,8 +296,16 @@ public extension SurfaceDefinition {
         surface.defaultSort
     }
 
+    /// The first term is the scope’s menu value, followed by any other searchable terms.
     func filterValue(for action: TableContextAction, row: Row) -> (scope: FilterScope, text: String)? {
-        nil
+        switch action {
+        case .filterInterface:
+            filterFields(for: row).interface.first.map { (.interface, $0) }
+        case .filterProcess:
+            filterFields(for: row).process.first.map { (.process, $0) }
+        default:
+            nil
+        }
     }
 
     func revealURL(for action: TableContextAction, row: Row) -> URL? {

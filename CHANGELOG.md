@@ -8,6 +8,8 @@ All notable changes to RouteLens are documented here. The format follows Keep a 
 
 - The socket table distinguishes pending and failed scans, limited visibility, empty results, and filters with no matches.
 - Capture controls no longer cover the status bar.
+- All Fields includes process IDs and the other scoped search terms. Missing socket states and endpoints no longer match their display placeholders.
+- Filter by Interface is available only when the row has an interface name or a nonzero index.
 
 ## [0.0.2] - 2026-12-14
 

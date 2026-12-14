@@ -88,7 +88,7 @@ The layered icon source is `Design/AppIcon.icon`. `Tools/render-app-icon.sh` reg
 Launch RouteLens from Xcode or from the built app. The sidebar switches between IPv4 routes, IPv6 routes, interfaces, neighbors, sockets, and kernel events. Each surface provides its own columns, filters, sort order, empty state, and inspector.
 
 - Use the toolbar or the floating controls to change snapshot cadence between 0.5 s, 1 s, 2 s, and paused.
-- Filter with the field above the table or `⌘F`. Filter scopes are limited to fields the active surface provides.
+- Press `⌘F` to focus the filter below the table. All Fields includes every searchable value from the available scopes. On Sockets, both Process and All Fields accept a process name, PID, or executable path.
 - Sort by clicking a column header; column visibility, width, and sort order persist per surface.
 - Select a row to open the inspector. The inspector and keyboard shortcuts act on the selection. A context menu acts on the row you clicked.
 - Kernel events keep flowing while snapshot capture is paused.

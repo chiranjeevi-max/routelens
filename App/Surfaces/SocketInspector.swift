@@ -37,7 +37,7 @@ struct SocketInspectorView: View {
                             .accessibilityLabel("Reveal process in Finder")
                         }
                     }
-                    Text("PID \(socket.process.pid)")
+                    Text("PID \(String(socket.process.pid))")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
