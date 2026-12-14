@@ -2,14 +2,14 @@
 
 All notable changes to RouteLens are documented here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.0.2] - 2026-12-14
 
 ### Fixed
 
-- A failed socket scan keeps the last successful inventory and its selection visible. The warning stays until the next successful scan.
+- If a socket scan fails, the table keeps the last successful results and selection. The warning clears when the next scan succeeds.
 - Filtering by interface or process keeps the selected row when it matches the new filter.
-- Menus, shortcuts and inspector buttons now offer row actions only when the required address, process path or interface is available.
-- Context menu actions keep their target when the menu closes or the table refreshes.
+- Menus, shortcuts and inspector buttons only offer actions the row supports. For example, an interface without addresses no longer offers Copy CIDR.
+- Context menu actions follow the clicked row across table refreshes. If that row disappears, the action is canceled.
 
 ## [0.0.1] - 2026-12-13
 

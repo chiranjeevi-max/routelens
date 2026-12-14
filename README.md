@@ -162,11 +162,11 @@ The core test target includes golden binary fixtures for `rt_msghdr2`, IPv6 KAME
 
 ## Releases
 
-The current public alpha is `v0.0.1`, distributed as an unsigned development build.
+The current public alpha is [RouteLens v0.0.2](https://github.com/chiranjeevi-max/routelens/releases/tag/v0.0.2) for macOS 26 or later. See the [changelog](CHANGELOG.md) for fixes in this release.
 
-A tag push runs `.github/workflows/release.yml`, which archives an unsigned ad-hoc build, attaches `RouteLens-<tag>-unsigned.zip` to a **draft pre-release**, and leaves publishing to a maintainer.
+These development builds lack Developer ID signing and notarization. macOS may require approval in **System Settings → Privacy & Security** before the first launch.
 
-Release archives are ad-hoc signed and not notarized. Treat them as development builds: macOS may require approval in **System Settings → Privacy & Security** before the first launch. For a trusted distribution build, build from source or sign and notarize the archive with a Developer ID Application identity.
+Pushing a `v0.*` tag runs the [release workflow](.github/workflows/release.yml). It archives the app and attaches `RouteLens-<tag>-unsigned.zip` to a draft pre-release for a maintainer to publish.
 
 ## Repository layout
 
