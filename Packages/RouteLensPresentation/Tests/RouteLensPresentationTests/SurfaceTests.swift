@@ -232,6 +232,35 @@ struct SurfaceTests {
         #expect(cloned.hasStableIdentity(local.id))
     }
 
+    @Test func selectionPrefersExactIdentityAndFollowsOneFlagChange() throws {
+        let local = try route("192.168.1.1", prefix: 32, flags: [.up, .host, .local])
+        let clone = try route("192.168.1.1", prefix: 32, flags: [.up, .cloning])
+        let selected = SurfaceSelection.route(local.id)
+        let definition = RouteSurface(family: .v4)
+        let both = SurfaceContent.routes(definition, [clone, local])
+        #expect(both.reconciledSelection(selected, in: snapshot(routes: [clone, local])) == selected)
+
+        let changed = SurfaceContent.routes(definition, [clone])
+        #expect(changed.reconciledSelection(selected, in: snapshot(routes: [clone])) == .route(clone.id))
+        #expect(changed.reconciledSelection(selected, in: snapshot(routes: [clone, local])) == nil)
+    }
+
+    @Test func filteringCannotDisambiguateOrResurrectASelection() throws {
+        let original = try route("10.0.0.0", prefix: 24, flags: [.up])
+        let first = try route("10.0.0.0", prefix: 24, flags: [.up, .static])
+        let second = try route("10.0.0.0", prefix: 24, flags: [.up, .cloning])
+        let selected = SurfaceSelection.route(original.id)
+        let definition = RouteSurface(family: .v4)
+        let visible = SurfaceContent.routes(definition, [first])
+        let ambiguous = snapshot(routes: [first, second])
+        #expect(visible.reconciledSelection(selected, in: ambiguous) == nil)
+
+        let hidden = SurfaceContent.routes(definition, [])
+        #expect(hidden.reconciledSelection(selected, in: snapshot(routes: [first])) == nil)
+        #expect(hidden.reconciledSelection(selected, in: .empty) == nil)
+        #expect(SurfaceContent.events(EventSurface(), []).reconciledSelection(selected, in: ambiguous) == nil)
+    }
+
     @Test func unknownSortColumnFallsBackToDefault() throws {
         let definition = RouteSurface(family: .v4)
         let address = try route("10.0.0.0", prefix: 24)

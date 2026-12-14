@@ -7,6 +7,7 @@ All notable changes to RouteLens are documented here. The format follows Keep a 
 ### Fixed
 
 - A failed socket scan keeps the last successful inventory and its selection visible. The warning stays until the next successful scan.
+- Filtering by interface or process keeps the selected row when it matches the new filter.
 
 ## [0.0.1] - 2026-12-13
 

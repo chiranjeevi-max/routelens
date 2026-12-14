@@ -11,7 +11,7 @@ final class AppModel {
     var surface: Surface = .routesV4 {
         didSet {
             guard oldValue != surface else { return }
-            filterScope = surface.normalizedFilterScope(filterScope)
+            filter.scope = surface.normalizedFilterScope(filter.scope)
             applyEngineOptions()
             recomputeRows()
         }
@@ -24,18 +24,16 @@ final class AppModel {
         }
     }
 
-    var filterText = "" {
-        didSet {
-            guard oldValue != filterText else { return }
-            recomputeRows()
-        }
+    private var filter = (scope: FilterScope.all, text: "")
+
+    var filterText: String {
+        get { filter.text }
+        set { setFilter(scope: filter.scope, text: newValue) }
     }
 
-    var filterScope: FilterScope = .all {
-        didSet {
-            guard oldValue != filterScope else { return }
-            recomputeRows()
-        }
+    var filterScope: FilterScope {
+        get { filter.scope }
+        set { setFilter(scope: newValue, text: filter.text) }
     }
 
     var columnVisibility: NavigationSplitViewVisibility = .all
@@ -120,40 +118,9 @@ final class AppModel {
 
     // MARK: - Live state
 
-    private func apply(_ snapshot: TelemetrySnapshot) {
+    func apply(_ snapshot: TelemetrySnapshot) {
         self.snapshot = snapshot
-        pruneSelection()
         recomputeRows()
-    }
-
-    private func pruneSelection() {
-        guard let selection else { return }
-        switch selection {
-        case .route(let id):
-            if snapshot.routes.contains(where: { $0.id == id }) { return }
-            let candidates = snapshot.routes.filter { $0.hasStableIdentity(id) }
-            if candidates.count == 1 {
-                self.selection = .route(candidates[0].id)
-            } else {
-                self.selection = nil
-            }
-        case .interface(let id):
-            if !snapshot.interfaces.contains(where: { $0.id == id }) {
-                self.selection = nil
-            }
-        case .neighbor(let id):
-            if !snapshot.neighbors.contains(where: { $0.id == id }) {
-                self.selection = nil
-            }
-        case .socket(let id):
-            if !snapshot.sockets.sockets.contains(where: { $0.id == id }) {
-                self.selection = nil
-            }
-        case .event(let id):
-            if !events.contains(where: { $0.id == id }) {
-                self.selection = nil
-            }
-        }
     }
 
     private func append(_ event: RouteEvent) {
@@ -259,6 +226,13 @@ final class AppModel {
 
     // MARK: - Rows
 
+    private func setFilter(scope: FilterScope, text: String) {
+        let next = (scope: surface.normalizedFilterScope(scope), text: text)
+        guard filter != next else { return }
+        filter = next
+        recomputeRows()
+    }
+
     private func recomputeRows() {
         content = SurfaceContent.make(
             surface: surface,
@@ -267,8 +241,8 @@ final class AppModel {
             query: filterQuery,
             sort: { self.sort(for: $0) }
         )
-        if let selection, !content.contains(selection) {
-            self.selection = nil
+        if let selection {
+            self.selection = content.reconciledSelection(selection, in: snapshot)
         }
     }
 
@@ -489,8 +463,7 @@ final class AppModel {
             }
         case .filterInterface, .filterProcess:
             if let value = definition.filterValue(for: action, row: row) {
-                filterScope = surface.normalizedFilterScope(value.scope)
-                filterText = value.text
+                setFilter(scope: value.scope, text: value.text)
             }
         }
     }

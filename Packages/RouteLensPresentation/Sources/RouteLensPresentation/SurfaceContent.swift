@@ -112,6 +112,23 @@ public enum SurfaceContent: Sendable {
         selectedRow(for: selection) != nil
     }
 
+    public func reconciledSelection(_ selection: SurfaceSelection, in snapshot: TelemetrySnapshot) -> SurfaceSelection? {
+        if contains(selection) { return selection }
+        guard case .route(let id) = selection,
+              case .routes(let definition, let rows) = self,
+              definition.family == id.family else { return nil }
+
+        // A filter can hide the original route or a second flag variant.
+        // Only the full snapshot can establish a unique replacement.
+        var replacement: RouteEntry.ID?
+        for route in snapshot.routes where route.hasStableIdentity(id) {
+            guard route.id != id, replacement == nil else { return nil }
+            replacement = route.id
+        }
+        guard let replacement, rows.contains(where: { $0.id == replacement }) else { return nil }
+        return .route(replacement)
+    }
+
     public func selectedRow(for selection: SurfaceSelection) -> SelectedRow? {
         switch (self, selection) {
         case let (.routes(definition, rows), .route(id)):
