@@ -37,6 +37,47 @@ struct AppModelTests {
         #expect(model.selection == nil)
     }
 
+    @Test func interfaceFilterReconcilesSelectionAgainstTheCompleteQuery() throws {
+        let model = AppModel()
+        let route = try RouteFixtures.route("10.0.0.0", prefix: 24)
+        model.apply(TelemetrySnapshot(
+            routes: [route], neighbors: [], interfaces: [], path: .unknown,
+            sockets: .empty, capturedAt: .distantPast, captureDuration: 0, issues: []
+        ))
+        model.filterScope = .address
+        model.filterText = "10.0"
+        model.selection = .route(route.id)
+
+        model.handleContext(.filterInterface, row: route, surface: RouteSurface(family: .v4))
+        #expect(model.filterScope == .interface)
+        #expect(model.filterText == "en0")
+        #expect(model.selection == .route(route.id))
+        #expect(model.selectedRow?.summary == "10.0.0.0/24")
+
+        model.filterText = " en0 "
+        #expect(model.filterText == " en0 ")
+        #expect(model.hasSelection)
+        model.filterText = "en1"
+        #expect(model.selection == nil)
+    }
+
+    @Test func copyActionsDependOnTheSelectedRoute() throws {
+        let model = AppModel()
+        let network = try RouteFixtures.route("10.0.0.0", prefix: 24)
+        let host = try RouteFixtures.route("10.1.0.1", prefix: nil)
+        model.apply(TelemetrySnapshot(
+            routes: [network, host], neighbors: [], interfaces: [], path: .unknown,
+            sockets: .empty, capturedAt: .distantPast, captureDuration: 0, issues: []
+        ))
+
+        #expect(model.copyActions.isEmpty)
+        model.selection = .route(network.id)
+        #expect(model.copyActions == [.copyTSV, .copyCIDR, .copyJSON])
+        model.selection = .route(host.id)
+        #expect(model.copyActions == [.copyTSV, .copyJSON])
+        #expect(model.selectedRow?.resolve(.copyCIDR) == nil)
+    }
+
     @Test func columnAlignmentMapsToAppKit() {
         #expect(ColumnAlignment.leading.textAlignment == .left)
         #expect(ColumnAlignment.center.textAlignment == .center)

@@ -14,7 +14,6 @@ where Row.ID: Hashable {
 final class LensTableView: NSTableView, NSMenuDelegate {
     var onSpace: (() -> Void)?
     var contextMenuProvider: ((Int) -> NSMenu?)?
-    var onContextMenuClose: (() -> Void)?
 
     private var selectionBeforeContextMenu: IndexSet?
     private weak var contextFocusedRowView: LensRowView?
@@ -61,7 +60,6 @@ final class LensTableView: NSTableView, NSMenuDelegate {
         guard row >= 0, let menu = contextMenuProvider?(row), !menu.items.isEmpty else {
             selectionBeforeContextMenu = nil
             setContextFocus(row: -1)
-            onContextMenuClose?()
             return nil
         }
         menu.delegate = self
@@ -79,7 +77,6 @@ final class LensTableView: NSTableView, NSMenuDelegate {
     func menuDidClose(_ menu: NSMenu) {
         selectionBeforeContextMenu = nil
         setContextFocus(row: -1)
-        onContextMenuClose?()
     }
 
     func setContextFocus(row: Int) {
@@ -139,7 +136,6 @@ final class LensTableView: NSTableView, NSMenuDelegate {
     func invalidate() {
         onSpace = nil
         contextMenuProvider = nil
-        onContextMenuClose = nil
         selectionBeforeContextMenu = nil
         NotificationCenter.default.removeObserver(self)
     }

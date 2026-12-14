@@ -195,6 +195,12 @@ struct ColumnBuilder<Row> {
     }
 }
 
+public enum RowAction: Equatable, Sendable {
+    case copy(String)
+    case filter(SurfaceQuery)
+    case reveal(URL)
+}
+
 /// The schema for one inspected surface: row source, columns, filtering, and
 /// the copy/export projections shown in the inspector.
 ///
@@ -229,6 +235,46 @@ public extension SurfaceDefinition {
 
     var copyActions: [TableContextAction] {
         contextActions.filter(\.isCopyAction)
+    }
+
+    func availableActions(for row: Row) -> [TableContextAction] {
+        contextActions.filter { isAvailable($0, for: row) }
+    }
+
+    internal func copyActions(for row: Row) -> [TableContextAction] {
+        contextActions.filter { $0.isCopyAction && isAvailable($0, for: row) }
+    }
+
+    private func isAvailable(_ action: TableContextAction, for row: Row) -> Bool {
+        switch action {
+        case .copyTSV, .copyJSON:
+            // Every row supports these exports. Encode only on demand.
+            true
+        case .copyCIDR, .revealProcess, .filterInterface, .filterProcess:
+            resolve(action, for: row) != nil
+        }
+    }
+
+    func resolve(_ action: TableContextAction, for row: Row) -> RowAction? {
+        guard contextActions.contains(action) else { return nil }
+        switch action {
+        case .copyTSV:
+            return .copy(copyTSV(row))
+        case .copyCIDR:
+            return copyCIDR(row).map(RowAction.copy)
+        case .copyJSON:
+            guard let data = try? JSONSerialization.data(
+                withJSONObject: json(for: row),
+                options: [.prettyPrinted, .sortedKeys]
+            ) else { return nil }
+            return .copy(String(decoding: data, as: UTF8.self))
+        case .revealProcess:
+            return revealURL(for: action, row: row).map(RowAction.reveal)
+        case .filterInterface, .filterProcess:
+            guard let value = filterValue(for: action, row: row) else { return nil }
+            let query = SurfaceQuery(text: value.text, scope: value.scope)
+            return query.isActive ? .filter(query) : nil
+        }
     }
 
     var defaultSort: TableSort {

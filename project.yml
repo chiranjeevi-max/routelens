@@ -40,8 +40,8 @@ targets:
       base:
         PRODUCT_NAME: RouteLens
         PRODUCT_BUNDLE_IDENTIFIER: dev.routelens.RouteLens
-        MARKETING_VERSION: 0.0.1
-        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.0.2
+        CURRENT_PROJECT_VERSION: 2
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: RouteLens
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools

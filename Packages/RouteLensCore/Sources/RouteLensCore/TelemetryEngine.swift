@@ -37,10 +37,7 @@ public actor TelemetryEngine {
     private var options = TelemetryOptions()
     private var loop: Task<Void, Never>?
     private var publish: (@MainActor @Sendable (TelemetrySnapshot) -> Void)?
-    private var latestSockets = SocketInventory.empty
-    private var latestRoutes: [RouteEntry] = []
-    private var latestNeighbors: [NeighborEntry] = []
-    private var latestInterfaces: [InterfaceSnapshot] = []
+    private var latest = TelemetrySnapshot.empty
     private var tickCount: UInt64 = 0
     private var started = false
     private var isCapturing = false
@@ -167,82 +164,30 @@ public actor TelemetryEngine {
             }
         }
 
-        let socketInventory: SocketInventory
+        let socketScan: SocketInventory?
         if shouldScanSockets {
-            socketInventory = await Self.run(on: socketQueue) {
-                socketInspector.scan()
-            }
+            socketScan = await Self.run(on: socketQueue) { socketInspector.scan() }
         } else {
-            socketInventory = latestSockets
-        }
-        if shouldScanSockets {
-            latestSockets = socketInventory
+            socketScan = nil
         }
 
-        let routesCapture = await routesResult
-        let neighborsCapture = await neighborsResult
-        let interfaceCapture = await interfacesResult
-        let path = pathMonitor.current
+        let routes = await routesResult
+        let neighbors = await neighborsResult
+        let interfaces = await interfacesResult
+        guard started else { return }
+
         let finished = ContinuousClockValue.nanoseconds()
         let duration = finished > captureStarted ? Double(finished - captureStarted) / 1_000_000_000 : 0
-        let now = Date()
-
-        var issues: [CaptureIssue] = []
-        var routes: [RouteEntry] = latestRoutes
-        var neighbors: [NeighborEntry] = latestNeighbors
-
-        switch routesCapture {
-        case .success(let values):
-            routes = values
-            latestRoutes = values
-        case .failure(let error):
-            issues.append(CaptureIssue(source: .routing, message: error.errorDescription ?? "Routing capture failed", capturedAt: now))
-        }
-
-        switch neighborsCapture {
-        case .success(let values):
-            neighbors = values
-            latestNeighbors = values
-        case .failure(let error):
-            issues.append(CaptureIssue(source: .neighbors, message: error.errorDescription ?? "Neighbor capture failed", capturedAt: now))
-        }
-
-        var interfaceSnapshots = latestInterfaces
-        switch interfaceCapture {
-        case .success(let values):
-            if values.isEmpty {
-                issues.append(CaptureIssue(source: .interfaces, message: "No interfaces returned", capturedAt: now))
-            } else {
-                interfaceSnapshots = values
-                latestInterfaces = values
-            }
-        case .failure(let error):
-            issues.append(CaptureIssue(source: .interfaces, message: error.errorDescription ?? "Interface capture failed", capturedAt: now))
-        }
-
-        if let systemError = socketInventory.stats.systemError {
-            issues.append(CaptureIssue(source: .sockets, message: systemError, capturedAt: now))
-        }
-        if socketInventory.stats.hitSocketLimit {
-            issues.append(CaptureIssue(
-                source: .sockets,
-                message: "Socket limit reached; additional descriptors were skipped",
-                capturedAt: now
-            ))
-        }
-
-        let snapshot = TelemetrySnapshot(
+        latest = latest.merging(
             routes: routes,
             neighbors: neighbors,
-            interfaces: interfaceSnapshots,
-            path: path,
-            sockets: socketInventory,
-            capturedAt: now,
-            captureDuration: duration,
-            issues: issues
+            interfaces: interfaces,
+            path: pathMonitor.current,
+            socketScan: socketScan,
+            capturedAt: Date(),
+            captureDuration: duration
         )
-        guard started else { return }
-        await publish(snapshot)
+        await publish(latest)
 
         if tickCount.isMultiple(of: 30) {
             Self.relieveMemory()

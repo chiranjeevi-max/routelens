@@ -11,11 +11,11 @@ struct DataTable<Row: Identifiable & Hashable>: NSViewRepresentable where Row.ID
     let columns: [Column<Row>]
     let selection: Binding<Row.ID?>
     let sort: Binding<TableSort?>
-    let contextActions: [TableContextAction]
+    let contextActions: (Row) -> [TableContextAction]
     let accessibilityLabel: String
     let autosaveName: String?
     let onActivate: (Row.ID) -> Void
-    let onContextAction: (Row.ID, TableContextAction) -> Void
+    let onContextAction: (Row, TableContextAction) -> Void
     let onSpace: () -> Void
 
     init(
@@ -23,11 +23,11 @@ struct DataTable<Row: Identifiable & Hashable>: NSViewRepresentable where Row.ID
         columns: [Column<Row>],
         selection: Binding<Row.ID?>,
         sort: Binding<TableSort?>,
-        contextActions: [TableContextAction] = [],
+        contextActions: @escaping (Row) -> [TableContextAction] = { _ in [] },
         accessibilityLabel: String = "Data table",
         autosaveName: String? = nil,
         onActivate: @escaping (Row.ID) -> Void = { _ in },
-        onContextAction: @escaping (Row.ID, TableContextAction) -> Void = { _, _ in },
+        onContextAction: @escaping (Row, TableContextAction) -> Void = { _, _ in },
         onSpace: @escaping () -> Void = {}
     ) {
         self.rows = rows

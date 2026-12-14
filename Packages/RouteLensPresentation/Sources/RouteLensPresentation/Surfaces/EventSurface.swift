@@ -81,12 +81,7 @@ public struct EventSurface: SurfaceDefinition, Sendable {
     }
 
     public func filterFields(for event: RouteEvent) -> FilterFields {
-        var interfaceValues: [String] = []
-        if let interfaceName = event.interfaceName {
-            interfaceValues.append(interfaceName)
-        } else if event.interfaceIndex != 0 {
-            interfaceValues.append("#\(event.interfaceIndex)")
-        }
+        let interfaceValues = interfaceFilter(for: event).map { [$0] } ?? []
 
         var addressValues: [String] = []
         if let destination = event.destination {
@@ -150,8 +145,13 @@ public struct EventSurface: SurfaceDefinition, Sendable {
     }
 
     public func filterValue(for action: TableContextAction, row: RouteEvent) -> (scope: FilterScope, text: String)? {
-        guard action == .filterInterface else { return nil }
-        return (.interface, row.interfaceText)
+        guard action == .filterInterface, let text = interfaceFilter(for: row) else { return nil }
+        return (.interface, text)
+    }
+
+    private func interfaceFilter(for event: RouteEvent) -> String? {
+        if let name = event.interfaceName, !name.isEmpty { return name }
+        return event.interfaceIndex == 0 ? nil : "#\(event.interfaceIndex)"
     }
 
     public static func kindTone(_ kind: RouteEvent.Kind) -> BadgeTone {

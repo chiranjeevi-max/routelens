@@ -99,16 +99,17 @@ struct InspectorCopyActions: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        let actions = model.copyActions
         HStack(spacing: 8) {
-            if model.copyActions.contains(.copyTSV) {
+            if actions.contains(.copyTSV) {
                 Button("Copy Summary") { model.copy(.copyTSV) }
                     .accessibilityLabel("Copy summary as TSV")
             }
-            if model.copyActions.contains(.copyCIDR) {
+            if actions.contains(.copyCIDR) {
                 Button("Copy CIDR") { model.copy(.copyCIDR) }
                     .accessibilityLabel("Copy as CIDR")
             }
-            if model.copyActions.contains(.copyJSON) {
+            if actions.contains(.copyJSON) {
                 Button("Copy JSON") { model.copy(.copyJSON) }
                     .accessibilityLabel("Copy as JSON")
             }

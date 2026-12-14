@@ -112,3 +112,73 @@ public struct TelemetrySnapshot: Hashable, Sendable {
         case unknownInterface = "Unknown interface"
     }
 }
+
+extension TelemetrySnapshot {
+    /// A skipped socket scan carries forward both the inventory and its diagnostics.
+    func merging(
+        routes: Result<[RouteEntry], RouteLensError>,
+        neighbors: Result<[NeighborEntry], RouteLensError>,
+        interfaces: Result<[InterfaceSnapshot], RouteLensError>,
+        path: NetworkPathSnapshot,
+        socketScan: SocketInventory?,
+        capturedAt: Date,
+        captureDuration: TimeInterval
+    ) -> TelemetrySnapshot {
+        var issues: [CaptureIssue] = []
+
+        func rows<Row>(
+            _ result: Result<[Row], RouteLensError>,
+            previous: [Row],
+            source: CaptureIssue.Source
+        ) -> [Row] {
+            switch result {
+            case .success(let values):
+                return values
+            case .failure(let error):
+                issues.append(CaptureIssue(source: source, message: error.localizedDescription, capturedAt: capturedAt))
+                return previous
+            }
+        }
+
+        let routeRows = rows(routes, previous: self.routes, source: .routing)
+        let neighborRows = rows(neighbors, previous: self.neighbors, source: .neighbors)
+        let interfaceRows: [InterfaceSnapshot]
+        if case .success(let values) = interfaces, values.isEmpty {
+            issues.append(CaptureIssue(source: .interfaces, message: "No interfaces returned", capturedAt: capturedAt))
+            interfaceRows = self.interfaces
+        } else {
+            interfaceRows = rows(interfaces, previous: self.interfaces, source: .interfaces)
+        }
+
+        var sockets = self.sockets
+        if let socketScan {
+            if let error = socketScan.stats.systemError {
+                issues.append(CaptureIssue(source: .sockets, message: error, capturedAt: socketScan.capturedAt))
+            } else {
+                sockets = socketScan
+            }
+            if sockets.stats.hitSocketLimit {
+                issues.append(CaptureIssue(
+                    source: .sockets,
+                    message: "Socket limit reached; additional descriptors were skipped",
+                    capturedAt: sockets.capturedAt
+                ))
+            }
+        } else {
+            for issue in self.issues where issue.source == .sockets {
+                issues.append(issue)
+            }
+        }
+
+        return TelemetrySnapshot(
+            routes: routeRows,
+            neighbors: neighborRows,
+            interfaces: interfaceRows,
+            path: path,
+            sockets: sockets,
+            capturedAt: capturedAt,
+            captureDuration: captureDuration,
+            issues: issues
+        )
+    }
+}

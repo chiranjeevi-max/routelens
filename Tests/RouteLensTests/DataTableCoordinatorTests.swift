@@ -55,6 +55,54 @@ struct DataTableCoordinatorTests {
         #expect(tableView.numberOfRows == 0)
     }
 
+    @Test func contextMenuFollowsTheClickedRowAcrossRefreshes() throws {
+        let selected = try RouteFixtures.route("10.0.0.0", prefix: 24)
+        let clicked = try RouteFixtures.route("10.1.0.1", prefix: nil)
+        let updated = try RouteFixtures.route("10.1.0.1", prefix: nil, refCount: 2)
+        let surface = RouteSurface(family: .v4)
+        var targets: [RouteEntry] = []
+
+        func parent(_ rows: [RouteEntry]) -> DataTable<RouteEntry> {
+            DataTable(
+                rows: rows,
+                columns: surface.columns,
+                selection: .constant(selected.id),
+                sort: .constant(surface.defaultSort),
+                contextActions: surface.availableActions(for:),
+                onContextAction: { row, action in
+                    #expect(action == .copyTSV)
+                    targets.append(row)
+                }
+            )
+        }
+
+        let initial = parent([selected, clicked])
+        let coordinator = DataTableCoordinator(initial)
+        let scrollView = coordinator.makeScrollView()
+        coordinator.update(initial)
+        let table = try #require(scrollView.documentView as? LensTableView)
+
+        func chooseSummary(from menu: NSMenu) throws {
+            let index = try #require(menu.items.firstIndex { $0.title == TableContextAction.copyTSV.title })
+            table.menuDidClose(menu)
+            menu.performActionForItem(at: index)
+        }
+
+        let menu = try #require(table.contextMenuProvider?(1))
+        #expect(menu.item(withTitle: TableContextAction.copyCIDR.title) == nil)
+        #expect(table.selectedRow == 0)
+
+        coordinator.update(parent([updated, selected]))
+        #expect(table.selectedRow == 1)
+        try chooseSummary(from: menu)
+        #expect(targets == [updated])
+
+        let stale = try #require(table.contextMenuProvider?(0))
+        coordinator.update(parent([selected]))
+        try chooseSummary(from: stale)
+        #expect(targets == [updated])
+    }
+
     private func makeTable(_ rows: [RouteEntry]) throws -> (DataTableCoordinator<RouteEntry>, NSTableView) {
         // Runs without a window so the test needs no display; makeIfNecessary:
         // true is required because no layout pass occurs. Row-view identity is
