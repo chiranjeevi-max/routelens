@@ -90,7 +90,7 @@ Launch RouteLens from Xcode or from the built app. The sidebar switches between 
 - Use the toolbar or the floating controls to change snapshot cadence between 0.5 s, 1 s, 2 s, and paused.
 - Filter with the field above the table or `⌘F`. Filter scopes are limited to fields the active surface provides.
 - Sort by clicking a column header; column visibility, width, and sort order persist per surface.
-- Select a row to open the inspector. Copy a TSV summary, a CIDR where the surface supports it, or JSON from the toolbar, context menu, or keyboard.
+- Select a row to open the inspector. The inspector and keyboard shortcuts act on the selection. A context menu acts on the row you clicked.
 - Kernel events keep flowing while snapshot capture is paused.
 
 ### Keyboard reference
@@ -105,7 +105,7 @@ Launch RouteLens from Xcode or from the built app. The sidebar switches between 
 | `⌘.` | Pause or resume snapshot capture |
 | `⌘R` | Capture immediately |
 | `⌘C` | Copy a summary of the selected row as TSV |
-| `⇧⌘C` | Copy the selected row as CIDR or endpoint text |
+| `⇧⌘C` | Copy the selected route or interface as CIDR when available |
 | `⌥⌘C` | Copy the selected row as JSON |
 | Arrow keys | Move through table rows and sidebar sections |
 

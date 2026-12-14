@@ -26,9 +26,9 @@ struct SocketInspectorView: View {
                             .textSelection(.enabled)
                             .lineLimit(2)
                         Spacer(minLength: 0)
-                        if let path = socket.process.executablePath {
+                        if let url = SocketSurface().revealURL(for: .revealProcess, row: socket) {
                             Button {
-                                NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path)])
+                                NSWorkspace.shared.activateFileViewerSelecting([url])
                             } label: {
                                 Image(systemName: "folder")
                             }

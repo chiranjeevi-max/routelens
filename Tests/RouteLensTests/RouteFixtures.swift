@@ -4,7 +4,7 @@ import Testing
 
 /// Route rows shared by the hosted app tests.
 enum RouteFixtures {
-    static func route(_ destination: String, prefix: Int, refCount: Int32 = 1) throws -> RouteEntry {
+    static func route(_ destination: String, prefix: Int?, refCount: Int32 = 1) throws -> RouteEntry {
         let address = try #require(IPAddress(parsing: destination))
         return RouteEntry(
             family: address.family,

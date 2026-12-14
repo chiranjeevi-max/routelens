@@ -154,13 +154,23 @@ public enum SelectedRow: Sendable {
     case socket(SocketSurface, SocketEntry)
     case event(EventSurface, RouteEvent)
 
-    private var contextActions: [TableContextAction] {
+    public var copyActions: [TableContextAction] {
         switch self {
-        case .route(let definition, _): definition.contextActions
-        case .interface(let definition, _): definition.contextActions
-        case .neighbor(let definition, _): definition.contextActions
-        case .socket(let definition, _): definition.contextActions
-        case .event(let definition, _): definition.contextActions
+        case .route(let definition, let row): definition.copyActions(for: row)
+        case .interface(let definition, let row): definition.copyActions(for: row)
+        case .neighbor(let definition, let row): definition.copyActions(for: row)
+        case .socket(let definition, let row): definition.copyActions(for: row)
+        case .event(let definition, let row): definition.copyActions(for: row)
+        }
+    }
+
+    public func resolve(_ action: TableContextAction) -> RowAction? {
+        switch self {
+        case .route(let definition, let row): definition.resolve(action, for: row)
+        case .interface(let definition, let row): definition.resolve(action, for: row)
+        case .neighbor(let definition, let row): definition.resolve(action, for: row)
+        case .socket(let definition, let row): definition.resolve(action, for: row)
+        case .event(let definition, let row): definition.resolve(action, for: row)
         }
     }
 
@@ -190,14 +200,8 @@ public enum SelectedRow: Sendable {
     }
 
     public func copyCIDR() -> String? {
-        guard contextActions.contains(.copyCIDR) else { return nil }
-        return switch self {
-        case .route(let definition, let route): definition.copyCIDR(route)
-        case .interface(let definition, let interface): definition.copyCIDR(interface)
-        case .neighbor(let definition, let neighbor): definition.copyCIDR(neighbor)
-        case .socket(let definition, let socket): definition.copyCIDR(socket)
-        case .event(let definition, let event): definition.copyCIDR(event)
-        }
+        guard case .copy(let text) = resolve(.copyCIDR) else { return nil }
+        return text
     }
 
     public func json() -> [String: Any] {

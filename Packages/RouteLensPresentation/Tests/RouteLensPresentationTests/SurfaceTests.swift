@@ -438,7 +438,8 @@ struct SurfaceTests {
             timestamp: 1_800_000_001,
             destination: nil,
             gateway: nil,
-            interface: ""
+            interface: nil,
+            index: 0
         )
 
         let byAddress = definition.preparedRows(
@@ -477,7 +478,7 @@ struct SurfaceTests {
         let neighborFields = NeighborSurface().filterFields(for: neighbor)
         #expect(!neighborFields.values(for: .all).contains("—"))
 
-        let event = try event(sequence: 1, timestamp: 1_800_000_000, interface: "")
+        let event = try event(sequence: 1, timestamp: 1_800_000_000, interface: nil, index: 0)
         let eventFields = EventSurface().filterFields(for: event)
         #expect(!eventFields.values(for: .all).contains("—"))
         #expect(!eventFields.values(for: .address).contains("—"))
@@ -525,6 +526,49 @@ struct SurfaceTests {
         )
     }
 
+    @Test func interfaceActionsRequireAnAddressForCIDR() throws {
+        let surface = InterfaceSurface()
+        let empty = try interface(name: "gif0", up: false, running: false, address: nil)
+        let selected = SelectedRow.interface(surface, empty)
+        #expect(surface.availableActions(for: empty) == [.copyTSV, .copyJSON, .filterInterface])
+        #expect(selected.copyActions == [.copyTSV, .copyJSON])
+        #expect(selected.resolve(.copyCIDR) == nil)
+        #expect(selected.resolve(.copyTSV) == .copy(surface.copyTSV(empty)))
+
+        let assigned = try interface(name: "en0", up: true, running: true)
+        #expect(surface.availableActions(for: assigned) == surface.contextActions)
+        #expect(surface.resolve(.copyCIDR, for: assigned) == .copy("192.168.1.10/24"))
+    }
+
+    @Test func socketActionsRequireAPathToRevealTheProcess() throws {
+        let surface = SocketSurface()
+        let restricted = try socket(
+            process: "sshd", pid: 100, connected: false, state: .listen, includeExecutablePath: false
+        )
+        let blank = try socket(process: "sshd", pid: 101, connected: false, state: .listen, executablePath: "")
+        for row in [restricted, blank] {
+            #expect(surface.availableActions(for: row) == [.copyTSV, .copyJSON, .filterProcess])
+            #expect(surface.resolve(.revealProcess, for: row) == nil)
+            #expect(surface.resolve(.filterProcess, for: row) == .filter(SurfaceQuery(text: "sshd", scope: .process)))
+        }
+        let known = try socket(process: "curl", pid: 102, connected: true, state: .established)
+        #expect(surface.availableActions(for: known) == surface.contextActions)
+        #expect(surface.resolve(.revealProcess, for: known) == .reveal(URL(fileURLWithPath: "/usr/bin/curl")))
+        #expect(surface.resolve(.filterInterface, for: known) == nil)
+    }
+
+    @Test func eventInterfaceFilterUsesOnlySearchableValues() throws {
+        let surface = EventSurface()
+        let missing = try event(sequence: 1, timestamp: 1, interface: nil, index: 0)
+        #expect(surface.availableActions(for: missing) == [.copyTSV, .copyJSON])
+        #expect(surface.resolve(.filterInterface, for: missing) == nil)
+
+        let indexed = try event(sequence: 2, timestamp: 2, interface: nil, index: 7)
+        let query = SurfaceQuery(text: "#7", scope: .interface)
+        #expect(surface.resolve(.filterInterface, for: indexed) == .filter(query))
+        #expect(query.matches(surface.filterFields(for: indexed)))
+    }
+
     @Test func selectedRowProjectsTheSurfaceRow() throws {
         let route = try route(
             "0.0.0.0",
@@ -536,6 +580,8 @@ struct SurfaceTests {
         #expect(selected.summary == "0.0.0.0/0")
         #expect(selected.copyCIDR() == "0.0.0.0/0")
         #expect(selected.json()["kind"] as? String == "route")
+        let json = try JSONSerialization.data(withJSONObject: selected.json(), options: [.prettyPrinted, .sortedKeys])
+        #expect(selected.resolve(.copyJSON) == .copy(String(decoding: json, as: UTF8.self)))
     }
 
     @Test func selectedRowOnlyCopiesCIDRWhenTheSurfaceSupportsIt() throws {
@@ -700,7 +746,8 @@ struct SurfaceTests {
         timestamp: TimeInterval,
         destination: String? = nil,
         gateway: String? = nil,
-        interface: String = "en0"
+        interface: String? = "en0",
+        index: UInt16 = 1
     ) throws -> RouteEvent {
         RouteEvent(
             id: RouteEvent.ID(sequence: sequence),
@@ -708,8 +755,8 @@ struct SurfaceTests {
             rawType: 3,
             timestamp: Date(timeIntervalSince1970: timestamp),
             monotonicNanos: sequence,
-            interfaceIndex: interface.isEmpty ? 0 : 1,
-            interfaceName: interface.isEmpty ? nil : interface,
+            interfaceIndex: index,
+            interfaceName: interface,
             destination: try destination.map { try ip($0) },
             gateway: try gateway.map { try ip($0) },
             flags: [.up],

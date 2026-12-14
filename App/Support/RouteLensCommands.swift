@@ -54,16 +54,19 @@ struct RouteLensCommands: Commands {
         }
 
         CommandGroup(replacing: .pasteboard) {
+            let actions = model.copyActions
+            let editing = model.isEditingText
+
             Button("Cut") {
                 NSApp.sendAction(#selector(NSText.cut(_:)), to: nil, from: nil)
             }
             .keyboardShortcut("x", modifiers: .command)
 
             Button("Copy Summary") {
-                model.copySelectedRow()
+                model.copyFromCommand(.copyTSV)
             }
             .keyboardShortcut("c", modifiers: .command)
-            .disabled(!model.canCopyRow)
+            .disabled(!editing && !actions.contains(.copyTSV))
 
             Button("Paste") {
                 NSApp.sendAction(#selector(NSText.paste(_:)), to: nil, from: nil)
@@ -78,16 +81,16 @@ struct RouteLensCommands: Commands {
             Divider()
 
             Button("Copy as CIDR") {
-                model.copySelectedCIDR()
+                model.copyFromCommand(.copyCIDR)
             }
             .keyboardShortcut("c", modifiers: [.command, .shift])
-            .disabled(!model.canCopyRow || !model.copyActions.contains(.copyCIDR))
+            .disabled(!actions.contains(.copyCIDR))
 
             Button("Copy as JSON") {
-                model.copySelectedJSON()
+                model.copyFromCommand(.copyJSON)
             }
             .keyboardShortcut("c", modifiers: [.command, .option])
-            .disabled(!model.canCopyRow)
+            .disabled(!editing && !actions.contains(.copyJSON))
         }
     }
 }

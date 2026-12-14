@@ -191,8 +191,6 @@ final class AppModel {
 
     var isPaused: Bool { cadence == .paused }
 
-    var canCopyRow: Bool { isEditingText || hasSelection }
-
     func focusFilter() {
         filterFocusRequest &+= 1
     }
@@ -345,7 +343,7 @@ final class AppModel {
     }
 
     var copyActions: [TableContextAction] {
-        content.copyActions
+        selectedRow?.copyActions ?? []
     }
 
     // MARK: - Selection
@@ -373,54 +371,25 @@ final class AppModel {
         )
     }
 
-    // MARK: - Copy
+    // MARK: - Row actions
 
-    private var isEditingText: Bool {
+    var isEditingText: Bool {
         // The window's field editor is an NSTextView even when the focused
         // control is a SwiftUI TextField.
         NSApp.keyWindow?.firstResponder is NSTextView
     }
 
     func copy(_ action: TableContextAction) {
-        guard let selectedRow else { return }
-        switch action {
-        case .copyTSV:
-            copyToPasteboard(selectedRow.copyTSV())
-        case .copyCIDR:
-            if let text = selectedRow.copyCIDR() {
-                copyToPasteboard(text)
-            }
-        case .copyJSON:
-            if let text = jsonText(selectedRow.json()) {
-                copyToPasteboard(text)
-            }
-        case .revealProcess, .filterInterface, .filterProcess:
-            break
-        }
+        guard action.isCopyAction, let resolved = selectedRow?.resolve(action) else { return }
+        perform(resolved)
     }
 
-    func copySelectedRow() {
+    func copyFromCommand(_ action: TableContextAction) {
         if isEditingText {
             NSApp.sendAction(#selector(NSText.copy(_:)), to: nil, from: nil)
-            return
+        } else {
+            copy(action)
         }
-        copy(.copyTSV)
-    }
-
-    func copySelectedCIDR() {
-        if isEditingText {
-            NSApp.sendAction(#selector(NSText.copy(_:)), to: nil, from: nil)
-            return
-        }
-        copy(.copyCIDR)
-    }
-
-    func copySelectedJSON() {
-        if isEditingText {
-            NSApp.sendAction(#selector(NSText.copy(_:)), to: nil, from: nil)
-            return
-        }
-        copy(.copyJSON)
     }
 
     func copyToPasteboard(_ text: String) {
@@ -429,42 +398,23 @@ final class AppModel {
         pasteboard.setString(text, forType: .string)
     }
 
-    private func jsonText(_ object: [String: Any]) -> String? {
-        guard let data = try? JSONSerialization.data(
-            withJSONObject: object,
-            options: [.prettyPrinted, .sortedKeys]
-        ) else {
-            return nil
-        }
-        return String(data: data, encoding: .utf8)
-    }
-
-    // MARK: - Context actions
-
     func handleContext<S: SurfaceDefinition>(
         _ action: TableContextAction,
         row: S.Row,
         surface definition: S
     ) {
+        guard let resolved = definition.resolve(action, for: row) else { return }
+        perform(resolved)
+    }
+
+    private func perform(_ action: RowAction) {
         switch action {
-        case .copyTSV:
-            copyToPasteboard(definition.copyTSV(row))
-        case .copyCIDR:
-            if let text = definition.copyCIDR(row) {
-                copyToPasteboard(text)
-            }
-        case .copyJSON:
-            if let text = jsonText(definition.json(for: row)) {
-                copyToPasteboard(text)
-            }
-        case .revealProcess:
-            if let url = definition.revealURL(for: action, row: row) {
-                NSWorkspace.shared.activateFileViewerSelecting([url])
-            }
-        case .filterInterface, .filterProcess:
-            if let value = definition.filterValue(for: action, row: row) {
-                setFilter(scope: value.scope, text: value.text)
-            }
+        case .copy(let text):
+            copyToPasteboard(text)
+        case .reveal(let url):
+            NSWorkspace.shared.activateFileViewerSelecting([url])
+        case .filter(let query):
+            setFilter(scope: query.scope, text: query.text)
         }
     }
 }

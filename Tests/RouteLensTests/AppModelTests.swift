@@ -61,6 +61,23 @@ struct AppModelTests {
         #expect(model.selection == nil)
     }
 
+    @Test func copyActionsDependOnTheSelectedRoute() throws {
+        let model = AppModel()
+        let network = try RouteFixtures.route("10.0.0.0", prefix: 24)
+        let host = try RouteFixtures.route("10.1.0.1", prefix: nil)
+        model.apply(TelemetrySnapshot(
+            routes: [network, host], neighbors: [], interfaces: [], path: .unknown,
+            sockets: .empty, capturedAt: .distantPast, captureDuration: 0, issues: []
+        ))
+
+        #expect(model.copyActions.isEmpty)
+        model.selection = .route(network.id)
+        #expect(model.copyActions == [.copyTSV, .copyCIDR, .copyJSON])
+        model.selection = .route(host.id)
+        #expect(model.copyActions == [.copyTSV, .copyJSON])
+        #expect(model.selectedRow?.resolve(.copyCIDR) == nil)
+    }
+
     @Test func columnAlignmentMapsToAppKit() {
         #expect(ColumnAlignment.leading.textAlignment == .left)
         #expect(ColumnAlignment.center.textAlignment == .center)

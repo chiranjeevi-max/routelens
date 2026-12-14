@@ -24,6 +24,12 @@ where Row.ID: Hashable {
         }
     }
 
+    // AppKit can close the menu before it dispatches the chosen item.
+    private struct ContextMenuTarget {
+        let rowID: Row.ID
+        let action: TableContextAction
+    }
+
     private struct ScrollAnchor {
         let rowID: Row.ID
         let rowIndex: Int
@@ -41,7 +47,6 @@ where Row.ID: Hashable {
     private var columnsByID: [String: Column<Row>] = [:]
     private var rowIDs: [Row.ID] = []
     private var rowsByID: [Row.ID: Row] = [:]
-    private var contextMenuRowID: Row.ID?
     private var lastKnownSelectionID: Row.ID?
     private var isSyncingSortDescriptors = false
     private var isRestoringSelection = false
@@ -83,9 +88,6 @@ where Row.ID: Hashable {
         }
         tableView.contextMenuProvider = { [weak self] row in
             self?.makeContextMenu(row: row)
-        }
-        tableView.onContextMenuClose = { [weak self] in
-            self?.contextMenuRowID = nil
         }
 
         let dataSource = LensTableDataSource<Row>(tableView: tableView) { [weak self] tableView, tableColumn, _, identifier in
@@ -438,10 +440,11 @@ where Row.ID: Hashable {
 
     private func makeContextMenu(row: Int) -> NSMenu? {
         guard row >= 0, row < rowIDs.count else { return nil }
-        let actions = parent.contextActions
+        let identifier = rowIDs[row]
+        guard let target = rowsByID[identifier] else { return nil }
+        let actions = parent.contextActions(target)
         guard !actions.isEmpty else { return nil }
 
-        contextMenuRowID = rowIDs[row]
         let menu = NSMenu()
         var previousGroup: ContextActionGroup?
         for action in actions {
@@ -455,7 +458,7 @@ where Row.ID: Hashable {
                 keyEquivalent: ""
             )
             item.target = self
-            item.representedObject = action
+            item.representedObject = ContextMenuTarget(rowID: identifier, action: action)
             item.image = NSImage(systemSymbolName: action.symbolName, accessibilityDescription: nil)
             menu.addItem(item)
             previousGroup = group
@@ -464,12 +467,8 @@ where Row.ID: Hashable {
     }
 
     @objc private func handleContextAction(_ sender: NSMenuItem) {
-        guard let action = sender.representedObject as? TableContextAction,
-              let identifier = contextMenuRowID else {
-            return
-        }
-        contextMenuRowID = nil
-        tableView.setContextFocus(row: -1)
-        parent.onContextAction(identifier, action)
+        guard let target = sender.representedObject as? ContextMenuTarget,
+              let row = rowsByID[target.rowID] else { return }
+        parent.onContextAction(row, target.action)
     }
 }

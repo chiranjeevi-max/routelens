@@ -8,6 +8,8 @@ All notable changes to RouteLens are documented here. The format follows Keep a 
 
 - A failed socket scan keeps the last successful inventory and its selection visible. The warning stays until the next successful scan.
 - Filtering by interface or process keeps the selected row when it matches the new filter.
+- Menus, shortcuts and inspector buttons now offer row actions only when the required address, process path or interface is available.
+- Context menu actions keep their target when the menu closes or the table refreshes.
 
 ## [0.0.1] - 2026-12-13
 

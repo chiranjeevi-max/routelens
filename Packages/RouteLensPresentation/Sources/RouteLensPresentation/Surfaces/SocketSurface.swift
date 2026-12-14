@@ -165,8 +165,8 @@ public struct SocketSurface: SurfaceDefinition, Sendable {
     }
 
     public func revealURL(for action: TableContextAction, row: SocketEntry) -> URL? {
-        guard action == .revealProcess, let path = row.process.executablePath else { return nil }
-        return URL(fileURLWithPath: path)
+        guard action == .revealProcess, let path = row.process.executablePath, !path.isEmpty else { return nil }
+        return URL(fileURLWithPath: path, isDirectory: false)
     }
 
     public static func stateTone(_ state: TCPState?) -> BadgeTone {

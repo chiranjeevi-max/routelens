@@ -67,15 +67,14 @@ struct SurfaceTableView: View {
                 columns: surface.columns,
                 selection: selection,
                 sort: model.sortBinding(for: surface.surface),
-                contextActions: surface.contextActions,
+                contextActions: surface.availableActions(for:),
                 accessibilityLabel: surface.surface.accessibilityLabel,
                 autosaveName: surface.surface.autosaveName,
                 onActivate: { id in
                     selection.wrappedValue = id
                     model.isInspectorPresented = true
                 },
-                onContextAction: { id, action in
-                    guard let row = rows.first(where: { $0.id == id }) else { return }
+                onContextAction: { row, action in
                     model.handleContext(action, row: row, surface: surface)
                 },
                 onSpace: { model.toggleInspector() }
