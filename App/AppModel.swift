@@ -269,52 +269,24 @@ final class AppModel {
 
     var issues: [CaptureIssue] { snapshot.issues + localIssues }
 
-    var socketRestrictionText: String? {
-        let stats = snapshot.sockets.stats
-        guard stats.processesDenied > 0 else { return nil }
-        return "\(stats.processesDenied) processes not readable; only your user's sockets are shown"
+    var socketStatus: SocketScanStatus {
+        SocketScanStatus(snapshot: snapshot)
     }
 
-    var statusLine: String {
+    var captureStatus: String {
         guard isRunning else { return "Starting kernel capture…" }
         let prefix = isPaused ? "Paused" : "Live"
         let updated = snapshot.capturedAt > .distantPast ? Format.timestamp(snapshot.capturedAt) : "waiting"
-        return "\(prefix) · \(updated) · \(Format.count(snapshot.routes.count)) routes · \(Format.count(snapshot.sockets.sockets.count)) sockets · \(Format.duration(snapshot.captureDuration))"
+        return "\(prefix) · \(updated)"
     }
 
-    var socketStatsLine: String {
-        let stats = snapshot.sockets.stats
-        guard stats.processesTotal > 0 else { return "" }
-        let restricted = stats.processesDenied > 0 ? " · \(stats.processesDenied) restricted" : ""
-        return "Socket scan \(Format.duration(stats.duration)) · \(Format.count(stats.processesReadable))/\(Format.count(stats.processesTotal)) processes\(restricted)"
-    }
-
-    var restrictedProcessSample: String? {
-        let stats = snapshot.sockets.stats
-        guard stats.processesDenied > 0, !snapshot.sockets.restrictedProcesses.isEmpty else { return nil }
-        let sample = snapshot.sockets.restrictedProcesses.prefix(6).map { process in
-            if let name = process.name, !name.isEmpty {
-                return "pid \(process.pid) \(name)"
-            }
-            return "pid \(process.pid)"
-        }.joined(separator: ", ")
-        return "\(stats.processesDenied) processes are not readable: \(sample). Only processes owned by the current user are shown."
-    }
-
-    var restrictedProcessTooltip: String {
-        snapshot.sockets.restrictedProcesses.map { process in
-            if let name = process.name, !name.isEmpty {
-                return "\(process.pid) \(name)"
-            }
-            return "\(process.pid)"
-        }.joined(separator: "\n")
-    }
-
-    var sidebarProcessLine: String {
-        let stats = snapshot.sockets.stats
-        guard stats.processesTotal > 0 else { return "" }
-        let restricted = stats.processesDenied > 0 ? " · \(stats.processesDenied) restricted" : ""
-        return "\(Format.count(stats.processesReadable))/\(Format.count(stats.processesTotal)) procs · \(Format.duration(stats.duration))\(restricted)"
+    var statusLine: String {
+        guard isRunning else { return captureStatus }
+        let routes = snapshot.routes.count
+        let sockets = snapshot.sockets.sockets.count
+        let routeCount = routes == 1 ? "1 route" : "\(Format.count(routes)) routes"
+        let socketCount = sockets == 1 ? "1 socket" : "\(Format.count(sockets)) sockets"
+        return "\(captureStatus) · \(routeCount) · \(socketCount) · \(Format.duration(snapshot.captureDuration))"
     }
 
     var menuBarRates: String {

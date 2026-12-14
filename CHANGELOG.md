@@ -2,6 +2,13 @@
 
 All notable changes to RouteLens are documented here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Fixed
+
+- The socket table distinguishes pending and failed scans, limited visibility, empty results, and filters with no matches.
+- Capture controls no longer cover the status bar.
+
 ## [0.0.2] - 2026-12-14
 
 ### Fixed

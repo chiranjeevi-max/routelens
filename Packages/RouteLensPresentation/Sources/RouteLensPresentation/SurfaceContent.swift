@@ -84,7 +84,7 @@ public enum SurfaceContent: Sendable {
                 definition.preparedRows(from: snapshot, events: events, query: query, sort: sort(.neighbors))
             )
         case .sockets:
-            let definition = SocketSurface()
+            let definition = SocketSurface(snapshot: snapshot)
             return .sockets(
                 definition,
                 definition.preparedRows(from: snapshot, events: events, query: query, sort: sort(.sockets))

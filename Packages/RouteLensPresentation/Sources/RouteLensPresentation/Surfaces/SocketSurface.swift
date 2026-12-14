@@ -7,7 +7,11 @@ public struct SocketSurface: SurfaceDefinition, Sendable {
 
     public static let supportedFilterScopes: Set<FilterScope> = [.all, .address, .process]
 
-    public init() {}
+    private let scan: SocketScanStatus
+
+    public init(snapshot: TelemetrySnapshot = .empty) {
+        scan = SocketScanStatus(snapshot: snapshot)
+    }
 
     public var surface: Surface { .sockets }
 
@@ -145,18 +149,7 @@ public struct SocketSurface: SurfaceDefinition, Sendable {
     }
 
     public func emptyState(for query: SurfaceQuery) -> SurfaceEmptyState {
-        if !query.isActive {
-            return SurfaceEmptyState(
-                symbol: "cable.connector.slash",
-                title: "Waiting for socket scan",
-                message: "Socket attribution appears after the first successful process scan."
-            )
-        }
-        return SurfaceEmptyState(
-            symbol: "cable.connector.slash",
-            title: "No matching sockets",
-            message: "No socket matches “\(query.text)”."
-        )
+        scan.emptyState(for: query)
     }
 
     public func filterValue(for action: TableContextAction, row: SocketEntry) -> (scope: FilterScope, text: String)? {
